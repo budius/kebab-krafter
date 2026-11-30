@@ -36,12 +36,11 @@ jobs:
         run: ./gradlew check
 
       - name: Build - JVM Sample
-        working-directory: sample
+        working-directory: sample-jvm
         run: ./gradlew check
 
       - name: Build - Android Sample
-        working-directory: android
+        working-directory: sample-android
         # sourceDebugJar was causing issues, so we add checks to the PR to avoid regressions
         # see: https://github.com/budius/kebab-krafter/issues/30
         run: ./gradlew assembleDebug testDebugUnitTest :kraftKebabAndroidLibary:sourceDebugJar
-
