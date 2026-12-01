@@ -47,8 +47,6 @@ jobs:
 
       - name: Build - KMP Sample
         working-directory: sample-kmp
-        env:
-          KEBAB_VERSION: 0.0.1-SNAPSHOT
         run: >
           ./gradlew
           ktlintCheck
