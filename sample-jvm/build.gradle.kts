@@ -379,4 +379,22 @@ ktorClient {
         }
     }
     //endregion
+
+    // showcase files being generated in an odd location
+    // with disabled gradle dependency srcDir link.
+    // The execution for task `generateOddLocationSampleKtorClient` have to be managed independently
+    // either by manually running it, or as seens below, set with dependsOn (or finalizedBy).
+    create("oddLocationSample", disableLinkingGradleSrcDirs = true) {
+        packageName = "com.diconium.mobile.tools.kebabkrafter.sample.gen"
+        specFile = File(rootDir, "../sample-resources/petstore/swagger.yml")
+        schemasFolder = File(rootDir, "../sample-resources/petstore/models")
+        optInKtorBinaryType = true
+        outputFolder = File(rootDir, "src/test/kotlin/")
+    }
+}
+
+afterEvaluate {
+    tasks.named("assemble") {
+        dependsOn(tasks.named("generateOddLocationSampleKtorClient"))
+    }
 }

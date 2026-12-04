@@ -17,6 +17,7 @@ fun applyGenerateKtorClient(target: Project) {
 
     // apply defaults
     ktorClient.log.convention(false)
+    ktorClient.disableSettingGradleSrcDirsFor.convention(emptyList())
 
     val baseTask by lazy {
         target.tasks.register("generateKtorClient", DefaultTask::class.java) {
@@ -52,9 +53,24 @@ fun applyGenerateKtorClient(target: Project) {
         }
         baseTask.configure { it.dependsOn(task) }
 
+        val disableSettingGradleSrcDirs = ktorClient.disableSettingGradleSrcDirsFor.get().contains(ktorClientInput.name)
+        if (disableSettingGradleSrcDirs) {
+            target.logger.info(
+                "Source dependency linking disabled for `${task.name}`. " +
+                    "This task will not execute automatically.",
+            )
+        }
+
         // wire task output to the main source set
-        target.registerAndroid(task, ktorClientInput.parcelable, ktorClientInput.optInKtorBinaryType)
-        target.registerKmp(task)
-        target.registerJvm(task) { useKtorBinaryType.set(ktorClientInput.optInKtorBinaryType) }
+        target.registerAndroid(
+            task,
+            ktorClientInput.parcelable,
+            ktorClientInput.optInKtorBinaryType,
+            disableSettingGradleSrcDirs,
+        )
+        target.registerKmp(task, disableSettingGradleSrcDirs)
+        target.registerJvm(task, disableSettingGradleSrcDirs) {
+            useKtorBinaryType.set(ktorClientInput.optInKtorBinaryType)
+        }
     }
 }
