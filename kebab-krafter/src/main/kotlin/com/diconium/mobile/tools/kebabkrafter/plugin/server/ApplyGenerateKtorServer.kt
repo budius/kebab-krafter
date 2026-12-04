@@ -31,7 +31,7 @@ fun applyGenerateKtorServer(target: Project) {
             val output = target.layout.buildDirectory.dir("generated/sources/ktorServer/serviceLocator/")
             task.outputFolder.convention(output)
         }
-        target.registerJvm(registered)
+        target.registerJvm(registered, null)
         registered
     }
 
@@ -61,6 +61,6 @@ fun applyGenerateKtorServer(target: Project) {
         baseTask.configure { it.dependsOn(task) }
 
         // wire task output to the main source set
-        target.registerJvm(task) { useKtorBinaryType.set(ktorServerInput.optInKtorBinaryType) }
+        target.registerJvm(task, null) { useKtorBinaryType.set(ktorServerInput.optInKtorBinaryType) }
     }
 }
