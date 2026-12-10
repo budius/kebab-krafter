@@ -92,7 +92,7 @@ class KtorRouteGenerator(
             addStatement("val $name = ${type.toValue("call.parameters[\"$name\"]")}")
             if (type.required) {
                 withIndent {
-                    addStatement("?: throw NullPointerException(\"$name is a required query parameter\")")
+                    addStatement("?: throw NullPointerException(\"$name is a required path parameter\")")
                 }
             }
             inputs.add(name)
@@ -145,6 +145,8 @@ private fun UrlType.toValue(input: String): String = when (format) {
     UrlType.Format.Int -> "$input?.toIntOrNull()"
     UrlType.Format.Boolean -> "$input?.toBoolean()"
     UrlType.Format.Float -> "$input?.toFloat()"
+    // using default `simple` style for array serialization
+    // https://swagger.io/docs/specification/v3_0/serialization/#path-parameters
     UrlType.Format.StringArray -> "$input?.split(\",\")"
 }
 

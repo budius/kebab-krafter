@@ -179,6 +179,17 @@ ktorServer {
             factoryName = "from"
         }
     }
+    create("caseIntegerPath") {
+        packageName = "com.diconium.mobile.tools.kebabkrafter.sample.gen.server.case.integerpath"
+        specFile = File(rootDir, "testCases/integerPath/swagger.yml")
+        schemasFolder = File(rootDir, "testCases/integerPath/models/")
+        optInKtorBinaryType = true
+        contextSpec {
+            packageName = "com.diconium.mobile.tools.kebabkrafter.sample"
+            className = "CallScope"
+            factoryName = "from"
+        }
+    }
     create("caseDescriptions") {
         packageName = "com.diconium.mobile.tools.kebabkrafter.sample.gen.server.case.descriptions"
         specFile = File(rootDir, "testCases/descriptions/swagger.yml")
@@ -308,6 +319,12 @@ ktorClient {
         packageName = "com.diconium.mobile.tools.kebabkrafter.sample.gen.client.case.inlined"
         specFile = File(rootDir, "testCases/inlined/swagger.yml")
         schemasFolder = File(rootDir, "testCases/inlined/models/")
+        optInKtorBinaryType = true
+    }
+    create("caseIntegerPath") {
+        packageName = "com.diconium.mobile.tools.kebabkrafter.sample.gen.client.case.integerpath"
+        specFile = File(rootDir, "testCases/integerPath/swagger.yml")
+        schemasFolder = File(rootDir, "testCases/integerPath/models/")
         optInKtorBinaryType = true
     }
     create("caseDescriptions") {
