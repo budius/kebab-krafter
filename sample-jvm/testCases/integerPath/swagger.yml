@@ -1,0 +1,41 @@
+openapi: '3.0.3'
+
+info:
+  title: A mix of string and integer path parameters
+  version: '1.0.0'
+
+paths:
+  /case/integer/{pathInt}/string/{pathStrings}/in/path:
+    parameters:
+      - name: pathInt
+        in: path
+        description: An integer in the path
+        required: true
+        schema:
+          type: integer
+      - name: pathStrings
+        in: path
+        description: Array strings in the path
+        required: true
+        schema:
+          type: array
+          items:
+            type: string
+      - name: queryInt
+        in: query
+        description: An integer in the query parameters
+        required: true
+        schema:
+          type: integer
+      - name: queryStrings
+        in: query
+        description: Array strings in the query parameters
+        required: true
+        schema:
+          type: array
+          items:
+            type: string
+    get:
+      responses:
+        '201':
+          description: Successful operation

@@ -4,6 +4,7 @@ import com.diconium.mobile.tools.kebabkrafter.KebabLogger
 import com.diconium.mobile.tools.kebabkrafter.KtorController
 import com.diconium.mobile.tools.kebabkrafter.generator.*
 import com.diconium.mobile.tools.kebabkrafter.models.ResponseType
+import com.diconium.mobile.tools.kebabkrafter.models.UrlType
 import com.diconium.mobile.tools.kebabkrafter.requiresSupportClass
 import com.squareup.kotlinpoet.*
 import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
@@ -111,6 +112,22 @@ internal class KtorClientGenerator(
             }
             .takeIf { parameters.isNotEmpty() } ?: ""
 
+        fun getFormattedParameter(name: String, isPath: Boolean): String {
+            val parameters = if (isPath) {
+                controller.request.pathParameters
+            } else {
+                controller.request.queryParameters
+            }
+            val type = parameters.firstOrNull { it.first == name }?.second
+            return when (type?.format) {
+                UrlType.Format.String -> name
+                // using default `simple` style for array serialization
+                // https://swagger.io/docs/specification/v3_0/serialization/#path-parameters
+                UrlType.Format.StringArray -> "$name.joinToString(separator = \",\")"
+                else -> "$name.toString()"
+            }
+        }
+
         return FunSpec
             .builder(controller.className.toCamelCase())
             .receiver(HttpClient::class)
@@ -128,7 +145,8 @@ internal class KtorClientGenerator(
                             controlFlow("url") {
                                 controller.path.forEach { path ->
                                     if (path.startsWith("{") && path.endsWith("}")) {
-                                        addStatement("%M(${path.trim('{', '}')})", fAppendEncodedPathSegments)
+                                        val param = getFormattedParameter(path.trim('{', '}'), true)
+                                        addStatement("%M($param)", fAppendEncodedPathSegments)
                                     } else {
                                         addStatement("%M(\"$path\")", fAppendPathSegments)
                                     }
@@ -138,7 +156,8 @@ internal class KtorClientGenerator(
                             parameters
                                 .filter { it.usage == ParametersDef.Usage.Query }
                                 .forEach { p ->
-                                    addStatement("%M(\"${p.name}\", ${p.name})", fParameter)
+                                    val param = getFormattedParameter(p.name, false)
+                                    addStatement("%M(\"${p.name}\", $param)", fParameter)
                                 }
                             // body
                             if (poet.requestClassName != null) {

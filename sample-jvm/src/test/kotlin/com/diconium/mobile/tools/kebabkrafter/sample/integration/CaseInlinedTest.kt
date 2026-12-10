@@ -34,7 +34,6 @@ class CaseInlinedTest {
         }
     }
 
-    private object FakeServer
     private object FakeClient {
         val data = InlinedResponseClient(
             ecValue = "ecValue",
