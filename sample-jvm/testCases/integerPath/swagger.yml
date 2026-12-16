@@ -30,7 +30,7 @@ paths:
       - name: queryStrings
         in: query
         description: Array strings in the query parameters
-        required: true
+        required: false
         schema:
           type: array
           items:

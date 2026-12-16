@@ -157,7 +157,11 @@ internal class KtorClientGenerator(
                                 .filter { it.usage == ParametersDef.Usage.Query }
                                 .forEach { p ->
                                     val param = getFormattedParameter(p.name, false)
-                                    addStatement("%M(\"${p.name}\", $param)", fParameter)
+                                    if (p.type.isNullable) {
+                                        addStatement("${p.name}?.let { %M(\"${p.name}\", $param) }", fParameter)
+                                    } else {
+                                        addStatement("%M(\"${p.name}\", $param)", fParameter)
+                                    }
                                 }
                             // body
                             if (poet.requestClassName != null) {

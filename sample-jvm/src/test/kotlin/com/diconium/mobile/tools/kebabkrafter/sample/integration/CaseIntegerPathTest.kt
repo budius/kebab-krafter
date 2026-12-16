@@ -22,7 +22,7 @@ class CaseIntegerPathTest {
                 pathInt: Int,
                 pathStrings: List<String>,
                 queryInt: Int,
-                queryStrings: List<String>,
+                queryStrings: List<String>?,
             ) {
                 inPathInt = pathInt
                 inPathStrings = pathStrings
