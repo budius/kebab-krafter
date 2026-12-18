@@ -12,14 +12,20 @@ plugins {
 }
 
 kotlin {
-    listOf(
-        iosArm64(),
-        iosSimulatorArm64(),
-    ).forEach { iosTarget ->
-        iosTarget.binaries.framework {
-            baseName = "Shared"
-            isStatic = true
+    // CI runs on Linux and Windows, where the iOS simulator tests cannot run.
+    // Keep iosMain registered so ktlint can still check its Kotlin sources.
+    if (System.getProperty("os.name").startsWith("Mac", ignoreCase = true)) {
+        listOf(
+            iosArm64(),
+            iosSimulatorArm64(),
+        ).forEach { iosTarget ->
+            iosTarget.binaries.framework {
+                baseName = "Shared"
+                isStatic = true
+            }
         }
+    } else {
+        sourceSets.create("iosMain")
     }
     jvm()
     js {
