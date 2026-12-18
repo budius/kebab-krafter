@@ -167,7 +167,8 @@ internal class JsonFileParser(private val log: KebabLogger, private val handler:
                         schema.description ?: ref.model.description,
                     )
                 } else {
-                    val refSpec = RefJsonSpec(handler.relativeFile, schema.description)
+                    val description = schema.description ?: (ref.model as? BaseJsonSpec)?.description
+                    val refSpec = RefJsonSpec(handler.relativeFile, description)
                     imports.add(refSpec)
                     refSpec
                 }
